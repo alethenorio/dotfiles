@@ -89,7 +89,7 @@ in
 
   programs.mise = {
     enable = true;
-    enableBashIntegration = true;
+    enableBashIntegration = false;
     package = pkgs-unstable.mise;
     # gh keeps its token in the keyring, which mise's own gh token lookup
     # (github.gh_cli_tokens) cannot read, so ask gh for it instead.
