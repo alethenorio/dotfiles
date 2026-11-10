@@ -257,9 +257,9 @@
             "XF86MonBrightnessDown" = "exec brightnessctl set 10%-";
             # Screenshot the current focused monitor
             "--release Print" =
-              "exec 'grim -o \"$(swaymsg -t get_outputs | jq -r \".[] | select(.focused) | .name\")\" \"/home/alethenorio/pictures/screenshots/$(date +%d%m%Y_%H%M_%s).png\" && xdg-open \"/home/alethenorio/pictures/screenshots/$(date +%d%m%Y_%H%M_%s).png\"'";
+              "exec 'f=\"/home/alethenorio/pictures/screenshots/$(date +%d%m%Y_%H%M_%s).png\" && grim -o \"$(swaymsg -t get_outputs | jq -r \".[] | select(.focused) | .name\")\" \"$f\" && xdg-open \"$f\"'";
             # Select part of the screen with the mouse to take a screenshot directly to the clipboard
-            "--release Ctrl+Shift+Print" = "exec 'grim -g \"$(slurp)\" - | wl-copy -n -t \"image/png\"'";
+            "--release Ctrl+Shift+Print" = "exec 'geom=$(slurp) && grim -g \"$geom\" - | wl-copy -t image/png'";
             # Select part of the screen with the mouse to take a screenshot
             "--release Shift+Print" =
               "exec 'grim -g \"$(slurp)\" \"/home/alethenorio/pictures/screenshots/$(date +%d%m%Y_%H%M_%s).png\"'";
