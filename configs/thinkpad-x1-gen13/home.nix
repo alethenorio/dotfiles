@@ -18,20 +18,20 @@ let
 
   ghdependabot = pkgs.buildGoModule rec {
     pname = "gh-dependabot";
-    version = "0.14.0";
+    version = "0.14.1";
 
     src = pkgs.fetchFromGitHub {
       owner = "einride";
       repo = "gh-dependabot";
-      rev = "v0.14.0";
-      hash = "sha256-JeM0JV8me7ZK0xqayu2bGIdxL30EQ/mYFNR5uWjqD7w=";
+      rev = "v0.14.1";
+      hash = "sha256-TysT1my4KE9Kx/UthTXWaVGV7P1IIrj7g8XWvJfpXgQ=";
     };
 
     # buildGoModule tries to build every single module by default.
     # We only want to build the root module.
     subPackages = ".";
 
-    vendorHash = "sha256-lG7Dqkq2y5uc/xTQDLkTyrNSIlbogSYlbk2wrCTcwpc=";
+    vendorHash = "sha256-epK0/R9aWommZnVdYXXSwaThQ9tJQdyWbipXSfvos9Y=";
 
     ldflags = [
       "-s"
