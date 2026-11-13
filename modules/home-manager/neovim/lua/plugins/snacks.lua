@@ -145,6 +145,7 @@ return {
 						"~/code",
 						"~/code/einride",
 						"~/code/einride-labs",
+						"~/code/flipturn-dev",
 					},
 				})
 			end,
