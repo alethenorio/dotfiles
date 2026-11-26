@@ -4,6 +4,47 @@
 
 { pkgs, ... }:
 
+let
+  # Screencast chooser for xdg-desktop-portal-wlr: click a window (or empty
+  # space on an output to share that whole monitor) instead of picking from a
+  # dmenu list. slurp only lets the user click one of the predefined regions
+  # and, when regions overlap, picks the smallest one, so windows win over the
+  # output they sit on. The printed label is what the portal expects from a
+  # "simple" chooser: "Window: <toplevel identifier>" or "Monitor: <name>".
+  # Only windows currently visible are offered, so hidden tabs are skipped.
+  # The portal service runs with a restricted PATH, so it is referenced by
+  # store path from xdg.portal.wlr.settings below.
+  screencastChooser =pkgs.writeShellApplication {
+    name = "screencast-chooser";
+    runtimeInputs = [
+      pkgs.slurp
+      pkgs.jq
+      pkgs.sway
+    ];
+    text = ''
+      cache="$XDG_RUNTIME_DIR/screencast-chooser-last"
+
+      # Chrome starts several portal sessions back to back for one share. Reuse
+      # the last answer for any call that follows the previous one within a few
+      # seconds, so the user only clicks once per share.
+      if [ -f "$cache" ] && [ $(( $(date +%s) - $(stat -c %Y "$cache") )) -lt 5 ]; then
+        touch "$cache"
+        cat "$cache"
+        exit 0
+      fi
+
+      choice=$({
+        swaymsg -t get_outputs | jq -r '.[] | select(.active) |
+          "\(.rect.x),\(.rect.y) \(.rect.width)x\(.rect.height) Monitor: \(.name)"'
+        swaymsg -t get_tree | jq -r '.. | objects
+          | select(.visible == true and .foreign_toplevel_identifier != null) |
+          "\(.rect.x),\(.rect.y) \(.rect.width)x\(.rect.height) Window: \(.foreign_toplevel_identifier)"'
+      } | slurp -r -f '%l')
+
+      echo "$choice" | tee "$cache"
+    '';
+  };
+in
 {
   # If we are ever switching back from flakes, run the following command to avoid the "nixos-config" not found
   # sudo nixos-rebuild switch -I nixos-config=/etc/nixos/configuration.nix
@@ -148,19 +189,14 @@
     portal = {
       wlr = {
         enable = true;
+        settings.screencast = {
+          chooser_type = "simple";
+          chooser_cmd = "${screencastChooser}/bin/screencast-chooser";
+        };
       };
       # config.sway.default = "wlr";
       # gtkUsePortal = true;
     };
-  };
-
-  # xdg-desktop-portal-wlr 0.8.2 (in 25.05) uses an "auto" chooser that probes
-  # a few "chooser" tools in order such as mew/fuzzel/bemenu/wmenu/wofi/rofi.
-  # The service runs with a restricted PATH that excludes the user profile, so
-  # wofi must be added explicitly here even though it might be already installed
-  # as a user package.
-  systemd.user.services.xdg-desktop-portal-wlr = {
-    path = [ pkgs.wofi ];
   };
 
   programs.wireshark = {
