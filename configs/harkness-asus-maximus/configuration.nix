@@ -190,7 +190,15 @@
   };
 
   # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      # Probe clients every 30s so idle sessions aren't dropped by NAT/Wi-Fi power saving,
+      # and terminate sessions whose client stopped responding for ~5 minutes.
+      ClientAliveInterval = 30;
+      ClientAliveCountMax = 10;
+    };
+  };
 
   # Enable Plex
   # In order to move the existing installation to a new server you will need to move data from
