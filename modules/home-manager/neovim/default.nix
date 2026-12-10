@@ -53,7 +53,7 @@ in
     gotools
     lua-language-server
     nil
-    nixfmt-rfc-style
+    nixfmt
     prettierd
     stylua
     terraform
