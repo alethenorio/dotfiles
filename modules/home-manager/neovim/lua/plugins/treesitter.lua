@@ -19,16 +19,12 @@ return {
 						local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype) or vim.bo[buf].filetype
 						if vim.treesitter.language.add(lang) then
 							vim.treesitter.start(buf)
+							vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 						end
 					end
 				end,
 			})
 		end,
-		opts = {
-			auto_install = false,
-			highlight = { enable = true },
-			indent = { enable = true },
-		},
 	},
 	{
 		"nvim-treesitter/nvim-treesitter-context",
