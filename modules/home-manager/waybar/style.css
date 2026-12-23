@@ -74,3 +74,9 @@ window#waybar #window {
 #disk {
 	padding: 0 10px;
 }
+
+/* The bell glyph comes from FiraCode Nerd Font (non-Mono), which draws icons
+   wider than their advance width; padding keeps it from spilling off-screen. */
+#custom-notification {
+	padding: 0 10px;
+}
