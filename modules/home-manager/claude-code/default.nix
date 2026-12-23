@@ -17,7 +17,7 @@ let
   version = "2.1.284";
   hash = "sha256-XNkKq9g/ihUTbDWqN7sdkrNImTVzMWZD3D/k4Er7+I8=";
 in
-pkgs-unstable.claude-code-bin.overrideAttrs (old: {
+pkgs-unstable.claude-code.overrideAttrs (old: {
   inherit version;
   src = pkgs-unstable.fetchurl {
     url = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/${version}/linux-x64/claude";

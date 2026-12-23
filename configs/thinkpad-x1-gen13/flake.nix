@@ -58,7 +58,12 @@
         extraSpecialArgs = {
           inherit pkgs-unstable claude-code;
           claude-desktop = claude-desktop-pkg;
-          gws = gws.packages.${system}.default;
+          # Upstream computes buildInputs with the deprecated stdenv.isLinux /
+          # stdenv.isDarwin, which emits evaluation warnings. Replacing the
+          # attribute keeps that expression from ever being evaluated.
+          gws = gws.packages.${system}.default.overrideAttrs {
+            buildInputs = [ pkgs-unstable.libsecret ];
+          };
           gws-src = gws;
           dotfilesDir = "/home/alethenorio/code/dotfiles";
         };
