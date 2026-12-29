@@ -21,6 +21,7 @@ help:
 	@echo "  harkness-asus-maximus:"
 	@echo "    nixos-build-harkness-asus-maximus"
 	@echo "    nixos-switch-harkness-asus-maximus"
+	@echo "    nixos-boot-harkness-asus-maximus"
 	@echo "    home-manager-build-harkness-asus-maximus"
 	@echo "    home-manager-switch-harkness-asus-maximus"
 	@echo "    flake-check-harkness-asus-maximus"
@@ -73,6 +74,10 @@ nixos-build-harkness-asus-maximus:
 .PHONY: nixos-switch-harkness-asus-maximus
 nixos-switch-harkness-asus-maximus:
 	sudo nixos-rebuild switch --flake '$(FLAKE_HARKNESS)'
+
+.PHONY: nixos-boot-harkness-asus-maximus
+nixos-boot-harkness-asus-maximus:
+	sudo nixos-rebuild boot --flake '$(FLAKE_HARKNESS)'
 
 .PHONY: home-manager-build-harkness-asus-maximus
 home-manager-build-harkness-asus-maximus:
