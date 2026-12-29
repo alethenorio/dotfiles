@@ -27,6 +27,10 @@
   # copying new ones).
   boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
+  # The default LTS kernel (6.18) lacks the rtw89_8852cu driver needed by the
+  # Steam Frame wireless adapter, which requires kernel 7.2+. Pinned to 7.3
+  # because the legacy_580 NVIDIA driver fails to build against 7.4.
+  boot.kernelPackages = pkgs.linuxPackages_7_3;
 
   networking.hostName = "harkness"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
