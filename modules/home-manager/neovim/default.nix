@@ -8,12 +8,31 @@
 
 let
   vtslsNodePackage = (pkgs.callPackage ../vtsls/default.nix { });
-  # Workaround for the fact that we mix unstable neovim package with stable nixOS options
-  neovim-unwrapped = pkgs-unstable.neovim-unwrapped.overrideAttrs (old: {
-    meta = old.meta or { } // {
-      maintainers = [ ];
+  # Workarounds for wrapping the unstable neovim package with the stable
+  # nixpkgs wrapper used by home-manager:
+  # - drop maintainers, which may not exist in stable
+  # - expose the desktop file under the pre-0.13 name nvim.desktop, which the
+  #   stable wrapper hard-codes (0.13 renamed it to org.neovim.nvim.desktop)
+  # A symlinkJoin is used so neovim itself does not need rebuilding.
+  neovim-unwrapped =
+    let
+      unstable = pkgs-unstable.neovim-unwrapped;
+    in
+    pkgs.symlinkJoin {
+      name = "neovim-unwrapped-${unstable.version}";
+      inherit (unstable) version lua passthru;
+      paths = [ unstable ];
+      postBuild = ''
+        if [ -e ${unstable}/share/applications/org.neovim.nvim.desktop ]; then
+          rm $out/share/applications/org.neovim.nvim.desktop
+          ln -s ${unstable}/share/applications/org.neovim.nvim.desktop \
+            $out/share/applications/nvim.desktop
+        fi
+      '';
+      meta = unstable.meta // {
+        maintainers = [ ];
+      };
     };
-  });
   tree-sitter-fga = pkgs.tree-sitter.buildGrammar {
     language = "fga";
     version = "0.0.0+rev=e763d12";
