@@ -13,6 +13,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../personal/configs/harkness-asus-maximus/configuration.nix
+    ../../modules/nixos/steam-frame
   ];
 
   nix.settings.experimental-features = [
