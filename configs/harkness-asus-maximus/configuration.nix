@@ -116,6 +116,13 @@
     package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
   };
 
+  # Load the NVIDIA modules during early boot instead of on demand via udev,
+  # so services that probe the GPU once at startup (ollama) can find it.
+  boot.kernelModules = [
+    "nvidia"
+    "nvidia_uvm"
+  ];
+
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
