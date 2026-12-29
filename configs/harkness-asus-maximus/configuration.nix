@@ -274,7 +274,10 @@
 
   services.ollama = {
     enable = true;
-    package = pkgs-unstable.ollama-cuda;
+    # The CUDA build is not in the binary cache, so it is compiled locally,
+    # and nixpkgs no longer targets Maxwell (GTX 980). Vulkan is cached and
+    # supports this GPU.
+    package = pkgs.ollama-vulkan;
   };
 
   system.stateVersion = "24.05"; # Did you read the comment?
